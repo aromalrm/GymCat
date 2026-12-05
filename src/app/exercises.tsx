@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { ExerciseViewer } from "../components/exercise-viewer";
 import { Shell } from "../components/shell";
@@ -11,7 +11,10 @@ export default function Exercises() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<Group | "All">("All");
   const [howTo, setHowTo] = useState(true);
-  const selected = exerciseById(params.id ?? "") ?? exercises[0];
+  // The static HTML is built without the query string, so apply ?id= only after hydration.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const selected = (hydrated && exerciseById(params.id ?? "")) || exercises[0];
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();

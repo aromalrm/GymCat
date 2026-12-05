@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Slot } from "expo-router";
 import { useEffect } from "react";
 import { Platform } from "react-native";
 import { PrefsProvider } from "../lib/prefs";
@@ -19,13 +19,8 @@ export default function RootLayout() {
 
   return (
     <PrefsProvider>
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: "#F7F6F2" },
-        animation: "fade",
-      }}
-    />
+      {/* Slot renders only the current page, so 3D canvases on pages you leave are torn down. */}
+      <Slot />
     </PrefsProvider>
   );
 }
