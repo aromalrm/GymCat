@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Shell } from "../components/shell";
@@ -52,6 +53,9 @@ export default function Workout() {
               <View style={{ flex: 1 }}>
                 <Text style={styles.exName}>Barbell bench press</Text>
                 <Text style={styles.exSub}>Chest · 3 sets × 8–10 reps</Text>
+                <Link href={{ pathname: "/exercises", params: { id: "bench-press-barbell" } }} style={styles.demoLink}>
+                  Watch the 3D demo →
+                </Link>
               </View>
               <Text style={styles.more}>•••</Text>
             </View>
@@ -158,6 +162,7 @@ const styles = StyleSheet.create({
   nextK: { fontFamily: font, fontSize: 11, letterSpacing: 1, color: colors.faint, fontWeight: "700" },
   nextName: { marginTop: 8, fontFamily: font, fontSize: 16, fontWeight: "600", color: colors.ink },
   nextSub: { marginTop: 4, fontFamily: font, color: colors.muted },
+  demoLink: { marginTop: 4, fontFamily: font, fontSize: 13, color: colors.orange, fontWeight: "600" },
   nextLink: { marginTop: 12, fontFamily: font, color: colors.orange, fontWeight: "600" },
   one: { flex: 1, backgroundColor: "#F1F0EA", borderRadius: 18, padding: 16 },
   oneTitle: { fontFamily: font, fontSize: 16, fontWeight: "700", color: colors.ink },

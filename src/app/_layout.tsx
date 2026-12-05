@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 import { Platform } from "react-native";
+import { PrefsProvider } from "../lib/prefs";
 import "../global.css";
 
 export default function RootLayout() {
@@ -17,6 +18,7 @@ export default function RootLayout() {
   }, []);
 
   return (
+    <PrefsProvider>
     <Stack
       screenOptions={{
         headerShown: false,
@@ -24,5 +26,6 @@ export default function RootLayout() {
         animation: "fade",
       }}
     />
+    </PrefsProvider>
   );
 }

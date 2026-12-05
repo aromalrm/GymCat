@@ -15,3 +15,10 @@ body,
   color: var(--ink);
   font-family: var(--font);
 }
+
+:root {
+  --accent: #d4f084;
+  --accent-tint: #e1e6d4;
+  --hot: #d94b25;
+  --hot-deep: #c45a24;
+}
