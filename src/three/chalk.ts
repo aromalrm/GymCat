@@ -12,7 +12,7 @@ import { buildSkeleton, lerpPose, type Mark, type Muscle, type Skeleton } from "
 type V3 = THREE.Vector3;
 type Shape = { pts: V3[]; closed?: boolean; fill?: boolean };
 
-const SLATE = "#27302B";
+const SLATE = "#161616";
 const CHALK = "rgba(242,240,232,";
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 

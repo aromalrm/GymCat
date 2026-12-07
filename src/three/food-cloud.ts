@@ -80,7 +80,7 @@ function sample(shape: FoodShape): Float32Array {
 
 export type FoodCloud = { show: (s: FoodShape) => void; dispose: () => void };
 
-export function createFoodCloud(host: HTMLElement, first: FoodShape, color = "#C9C6E8"): FoodCloud {
+export function createFoodCloud(host: HTMLElement, first: FoodShape, color = "#F5F5F5", floor = "#FF3B3B"): FoodCloud {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
@@ -126,7 +126,7 @@ export function createFoodCloud(host: HTMLElement, first: FoodShape, color = "#C
   }
   const fgeo = new THREE.BufferGeometry();
   fgeo.setAttribute("position", new THREE.BufferAttribute(fpos, 3));
-  scene.add(new THREE.Points(fgeo, new THREE.PointsMaterial({ size: 0.014, map: dot, color, transparent: true, opacity: 0.35, depthWrite: false })));
+  scene.add(new THREE.Points(fgeo, new THREE.PointsMaterial({ size: 0.014, map: dot, color: floor, transparent: true, opacity: 0.45, depthWrite: false })));
 
   const jitter = new Float32Array(N * 3).map(() => rand(-1, 1));
   let morph = 1;

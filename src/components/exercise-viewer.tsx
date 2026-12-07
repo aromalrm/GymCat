@@ -53,9 +53,9 @@ export function ExerciseViewer({ exercise, height = 380 }: { exercise: Exercise;
 }
 
 const styles = StyleSheet.create({
-  wrap: { backgroundColor: "#27302B", borderRadius: 18, overflow: "hidden", position: "relative" },
+  wrap: { backgroundColor: "#161616", borderRadius: 18, overflow: "hidden", position: "relative" },
   native: { flex: 1, alignItems: "center", justifyContent: "center" },
-  nativeText: { fontFamily: font, color: "#C9CDC4" },
+  nativeText: { fontFamily: font, color: "#BDBDBD" },
   hud: { position: "absolute", left: 14, right: 14, bottom: 12, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   hint: { fontFamily: "Caveat, cursive", fontSize: 17, color: "rgba(242,240,232,0.6)" },
   play: { backgroundColor: "rgba(255,255,255,0.1)", borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },

@@ -20,6 +20,13 @@ Web UI matches the GymCat Figma frames: Today, Workout, and Progress. Expo web e
 - `src/three/food-cloud.ts` draws meals as morphing point clouds; `src/components/particle-number.tsx` draws the weekly workout count as grain.
 - The 3D views run on web only; native builds show a note instead.
 
+## Look, phone layout and motion
+
+- Red, white and black is the default theme ("GymCat Red"); the theme picker still offers the others.
+- Pages tag elements with `dataSet` (rendered as `data-*` attributes) and `src/global.css` switches the layout with media queries. Under 820px wide the sidebar gives way to an app header and a bottom tab bar, and side-by-side sections stack. Doing it in CSS keeps the static HTML identical on every screen size, so hydration matches.
+- `src/app/+html.tsx` adds the web manifest, icons and theme colour, so the site can be added to a phone's home screen and opens full screen like an app.
+- `src/components/motion.tsx` holds the animation helpers: `Rise` (staggered fade-up), `CountUp` (numbers count up), and `data-anim` values for growing bars, pulsing dots, pops and the button shine. `prefers-reduced-motion` turns them off.
+
 ## Profile
 
 The sidebar profile opens a sheet with cat avatars and app themes. Themes swap CSS variables (`--accent`, `--hot`, …) and redraw the favicon; choices are saved with AsyncStorage.

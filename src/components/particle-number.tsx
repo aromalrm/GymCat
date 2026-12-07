@@ -8,7 +8,7 @@ type P = { x: number; y: number; hx: number; hy: number; vx: number; vy: number;
  * A big number drawn as grain. Particles settle into the glyph, re-form when the
  * value changes, and scatter away from the pointer.
  */
-export function ParticleNumber({ value, size = 150, color = "#1A1C16" }: { value: string; size?: number; color?: string }) {
+export function ParticleNumber({ value, size = 150, color = "#0E0E0E" }: { value: string; size?: number; color?: string }) {
   const host = useRef<ComponentRef<typeof View>>(null);
   const api = useRef<{ set: (v: string) => void } | null>(null);
 

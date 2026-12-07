@@ -32,5 +32,5 @@ export function ChalkStill({ exercise, style, phase, zoom, transparent }: { exer
     };
   }, [exercise, theme.hot, phase, zoom, transparent]);
 
-  return <View ref={host} style={[{ overflow: "hidden", backgroundColor: transparent ? "transparent" : "#27302B" }, style]} />;
+  return <View ref={host} style={[{ overflow: "hidden", backgroundColor: transparent ? "transparent" : "#161616" }, style]} />;
 }

@@ -1,10 +1,12 @@
 :root {
   color-scheme: light;
-  --page: #f7f6f2;
-  --sidebar: #f0f0e9;
-  --ink: #1a1c16;
-  --lime: #d4f084;
+  --page: #f4f4f4;
+  --ink: #0e0e0e;
   --font: Inter, system-ui, sans-serif;
+  --accent: #ff3b3b;
+  --accent-tint: #ffe5e5;
+  --hot: #e11d24;
+  --hot-deep: #c8141b;
 }
 
 html,
@@ -14,11 +16,168 @@ body,
   background: var(--page);
   color: var(--ink);
   font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
 }
 
-:root {
-  --accent: #d4f084;
-  --accent-tint: #e1e6d4;
-  --hot: #d94b25;
-  --hot-deep: #c45a24;
+/* ---------- Layout switches ----------
+   Elements carry data-* attributes (react-native-web `dataSet`), so the phone layout
+   comes from CSS and the static HTML matches on every screen size. */
+[data-only="phone"] {
+  display: none !important;
+}
+
+@media (max-width: 820px) {
+  [data-only="desk"] {
+    display: none !important;
+  }
+  [data-only="phone"] {
+    display: flex !important;
+  }
+  /* Side-by-side sections become one column. */
+  [data-stack] {
+    flex-direction: column !important;
+  }
+  [data-stack] > * {
+    flex-basis: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+  }
+  /* The exercise demo goes above the list on phones. */
+  [data-stack="detail-first"] > :last-child {
+    order: -1;
+    margin-bottom: 16px;
+  }
+  /* Rows of small tiles wrap two to a line. */
+  [data-wrap] {
+    flex-wrap: wrap !important;
+  }
+  [data-wrap] > * {
+    flex-basis: calc(50% - 8px) !important;
+    flex-grow: 1 !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+  }
+  [data-pad="page"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-top: 6px !important;
+    padding-bottom: 110px !important;
+  }
+  [data-h1] {
+    font-size: 32px !important;
+    line-height: 36px !important;
+  }
+  [data-shell="main"] {
+    padding-top: 60px;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes gc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gc-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes gc-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes gc-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(255, 59, 59, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0);
+  }
+}
+@keyframes gc-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes gc-shine {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+[data-anim="rise"] {
+  animation: gc-rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+[data-anim="grow-y"] {
+  transform-origin: bottom;
+  animation: gc-grow-y 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[data-anim="grow-y-top"] {
+  transform-origin: top;
+  animation: gc-grow-y 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[data-anim="grow-x"] {
+  transform-origin: left;
+  animation: gc-grow-x 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+[data-anim="pulse"] {
+  animation: gc-pulse 1.8s ease-out infinite;
+}
+[data-anim="pop"] {
+  animation: gc-pop 380ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+[data-anim="shine"] {
+  animation: gc-shine 2.8s ease-in-out 1.2s infinite;
+}
+
+/* Press feedback on anything that acts like a button. */
+[role="button"],
+[role="link"],
+[role="tab"],
+[role="checkbox"],
+[role="radio"] {
+  transition: transform 140ms ease, background-color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+[role="button"]:active,
+[role="tab"]:active,
+[role="checkbox"]:active,
+[role="radio"]:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
 }

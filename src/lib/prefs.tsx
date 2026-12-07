@@ -91,7 +91,7 @@ function applyTheme(t: AppTheme) {
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
   const [avatarId, setAvatarId] = useState("gym-king");
-  const [themeId, setThemeId] = useState("lime");
+  const [themeId, setThemeId] = useState("red");
   const [account, setAccount] = useState<Account | null>(null);
   const [signedIn, setSignedIn] = useState(false);
   const [loaded, setLoaded] = useState(false);

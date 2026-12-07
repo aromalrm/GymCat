@@ -5,25 +5,28 @@ const web = Platform.OS === "web";
 const v = (name: string, hex: string) => (web ? `var(--${name}, ${hex})` : hex);
 
 export const colors = {
-  canvas: "#1E1E1E",
-  page: "#F7F6F2",
-  sidebar: "#F0F0E9",
-  navActive: v("accent-tint", "#E1E6D4"),
+  canvas: "#0E0E0E",
+  page: "#F4F4F4",
+  sidebar: "#0E0E0E",
+  navActive: v("accent-tint", "#FFE5E5"),
   card: "#FFFFFF",
-  ink: "#1A1C16",
-  dark: "#20231F",
-  muted: "#6E726B",
-  faint: "#8C9088",
-  line: "#E6E4DC",
-  lime: v("accent", "#D4F084"),
-  red: v("hot", "#D94B25"),
-  track: "#E7E4DA",
-  setDone: "#E4EED4",
-  setNext: "#F6E4D8",
-  orange: v("hot-deep", "#C45A24"),
-  greenLabel: "#7A8F2A",
-  deficit: "#5A7A1E",
-  surplus: "#D9862B",
+  ink: "#0E0E0E",
+  dark: "#0E0E0E",
+  muted: "#666666",
+  faint: "#8A8A8A",
+  line: "#E5E5E5",
+  /** The bright accent: buttons and highlights on black. Text on it is black. */
+  lime: v("accent", "#FF3B3B"),
+  /** The deeper accent: readable as text on white. */
+  red: v("hot", "#E11D24"),
+  track: "#E8E8E8",
+  setDone: "#F0F0F0",
+  setNext: v("accent-tint", "#FFE5E5"),
+  orange: v("hot-deep", "#C8141B"),
+  greenLabel: v("hot", "#E11D24"),
+  deficit: "#0E0E0E",
+  surplus: v("hot", "#E11D24"),
+  board: "#161616",
 };
 
 export const font = "Inter, system-ui, sans-serif";
@@ -41,7 +44,8 @@ export type AppTheme = {
 };
 
 export const themes: AppTheme[] = [
-  { id: "lime", name: "Lime", line: "The original. Lime on gym-floor black.", accent: "#D4F084", accentTint: "#E1E6D4", hot: "#D94B25", hotDeep: "#C45A24", tile: "#20231F", mark: "#D4F084" },
+  { id: "red", name: "GymCat Red", line: "Red, white and black. The house colours.", accent: "#FF3B3B", accentTint: "#FFE5E5", hot: "#E11D24", hotDeep: "#C8141B", tile: "#0E0E0E", mark: "#FF3B3B" },
+  { id: "lime-classic", name: "Lime", line: "The first GymCat look. Lime on gym-floor black.", accent: "#D4F084", accentTint: "#E1E6D4", hot: "#D94B25", hotDeep: "#C45A24", tile: "#20231F", mark: "#D4F084" },
   { id: "blueprint", name: "Blueprint", line: "The mark as drawn, on blue grid paper.", accent: "#A9C8FF", accentTint: "#DDE6F5", hot: "#2F5BEA", hotDeep: "#2448B8", tile: "#2F5BEA", mark: "#FFFFFF" },
   { id: "chalk", name: "Chalk", line: "GymCat, pressed into gym chalk.", accent: "#FFFFFF", accentTint: "#E8E7E1", hot: "#3B3E38", hotDeep: "#20231F", tile: "#F4F3EE", mark: "#20231F" },
   { id: "kettlebell", name: "Kettlebell", line: "Cast iron, with the mark in gold.", accent: "#F2C14E", accentTint: "#F1E6C8", hot: "#C45A24", hotDeep: "#9E4519", tile: "#2A2B28", mark: "#F2C14E" },
