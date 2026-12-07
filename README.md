@@ -27,6 +27,10 @@ Web UI matches the GymCat Figma frames: Today, Workout, and Progress. Expo web e
 - `src/app/+html.tsx` adds the web manifest, icons and theme colour, so the site can be added to a phone's home screen and opens full screen like an app.
 - `src/components/motion.tsx` holds the animation helpers: `Rise` (staggered fade-up), `CountUp` (numbers count up), and `data-anim` values for growing bars, pulsing dots, pops and the button shine. `prefers-reduced-motion` turns them off.
 
+## Logo
+
+The mark is a cat in sunglasses, built as SVG text in `src/lib/cat-svg.ts` in three versions: `badge` (on a red disc), `ink` (for light surfaces) and `light` (for dark surfaces). `CatLogo` draws it and follows the theme's accent; `Kicker` puts it in front of section headings. The favicon is redrawn from the badge, and the home-screen icons in `public/` come from the same artwork.
+
 ## Profile
 
 The sidebar profile opens a sheet with cat avatars and app themes. Themes swap CSS variables (`--accent`, `--hot`, …) and redraw the favicon; choices are saved with AsyncStorage.

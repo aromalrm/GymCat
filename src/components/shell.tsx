@@ -5,6 +5,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { avatarSvg } from "../data/avatars";
 import { usePrefs } from "../lib/prefs";
 import { colors, font } from "../theme";
+import { Kicker } from "./cat-logo";
 import { Mark } from "./onboarding-kit";
 import { ProfileSheet } from "./profile-sheet";
 
@@ -25,7 +26,14 @@ export function Shell({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState(false);
   // Signed-out visitors go through the onboarding first.
   if (loaded && !signedIn) return <Redirect href="/welcome" />;
-  if (!loaded) return <View style={styles.root} />;
+  if (!loaded)
+    return (
+      <View style={[styles.root, styles.loading]}>
+        <View dataSet={{ anim: "pop" }}>
+          <Mark size={72} />
+        </View>
+      </View>
+    );
   const avatarUri = avatarSvg(avatar, theme.accent, theme.hot);
   const first = account?.name.trim().split(/\s+/)[0];
 
@@ -35,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <View style={styles.sidebar} dataSet={{ only: "desk" }}>
         <View>
           <View style={styles.brand}>
-            <Mark size={34} />
+            <Mark size={40} />
             <Text style={styles.mark}>GymCat</Text>
           </View>
           <Pressable style={styles.me} onPress={() => setProfile(true)} accessibilityRole="button" accessibilityLabel="Open profile">
@@ -66,7 +74,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </View>
         <View>
           <View style={styles.keep}>
-            <Text style={styles.keepK}>KEEP SHOWING UP</Text>
+            <Kicker on="dark" size={14} style={styles.keepK}>KEEP SHOWING UP</Kicker>
             <Text style={styles.keepV}>2 of 3 workouts</Text>
             <View style={styles.track}>
               <View style={styles.bar} dataSet={{ anim: "grow-x" }} />
@@ -81,7 +89,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {/* Phone header */}
       <View style={styles.appBar} dataSet={{ only: "phone", shell: "bar" }}>
         <View style={styles.brand}>
-          <Mark size={28} />
+          <Mark size={34} />
           <Text style={styles.appTitle}>GymCat</Text>
         </View>
         <Pressable onPress={() => setProfile(true)} style={styles.appMe} accessibilityRole="button" accessibilityLabel="Open profile">
@@ -151,6 +159,7 @@ const styles = StyleSheet.create({
   keepN: { marginTop: 8, fontFamily: font, fontSize: 12, color: "#9A9A9A" },
   club: { fontFamily: font, fontSize: 11, letterSpacing: 0.8, color: "#fff", fontWeight: "800" },
   clubLine: { marginTop: 4, fontFamily: font, fontSize: 13, color: "#8A8A8A" },
+  loading: { alignItems: "center", justifyContent: "center" },
   main: { flex: 1, backgroundColor: colors.page, paddingTop: web ? 0 : 60, paddingBottom: web ? 0 : 76 },
   appBar: {
     display: web ? "none" : "flex",

@@ -51,7 +51,7 @@ export default function Welcome() {
       <View style={styles.bottom}>
         <View style={s.col}>
           <View style={styles.brand}>
-            <Mark size={56} />
+            <Mark size={84} />
           </View>
           <Text style={styles.headline}>Every rep, mapped.{"\n"}Free on GymCat.</Text>
           <View style={styles.buttons}>

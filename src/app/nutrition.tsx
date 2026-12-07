@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { FoodParticles } from "../components/food-particles";
 import { CountUp, Rise, delay } from "../components/motion";
+import { Kicker } from "../components/cat-logo";
 import { Shell } from "../components/shell";
 import type { FoodShape } from "../three/food-cloud";
 import { colors, font } from "../theme";
@@ -67,12 +68,12 @@ export default function Nutrition() {
     <Shell>
       <ScrollView>
         <View style={styles.top} dataSet={{ only: "desk" }}>
-          <Text style={styles.overview}>Nutrition</Text>
+          <Kicker size={20} style={styles.overview}>Nutrition</Kicker>
           <Text style={styles.date}>Last 7 days · Jun 10 – Jun 16</Text>
         </View>
         <View style={styles.page} dataSet={{ pad: "page" }}>
           <Rise>
-            <Text style={styles.eyebrow}>FUEL THE WORK</Text>
+            <Kicker style={styles.eyebrow}>FUEL THE WORK</Kicker>
             <Text style={styles.h1} dataSet={{ h1: "" }}>
               Calorie balance
             </Text>
@@ -82,7 +83,7 @@ export default function Nutrition() {
           <View style={styles.cols} dataSet={{ stack: "" }}>
             <Rise delay={90} style={styles.left}>
               <View style={styles.card}>
-                <Text style={styles.kicker}>CALORIE BALANCE</Text>
+                <Kicker style={styles.kicker}>CALORIE BALANCE</Kicker>
                 <View style={styles.bigRow}>
                   <CountUp value={Math.abs(total)} duration={1100} delay={150} style={styles.big} />
                   <Text style={styles.bigUnit}>kcal</Text>
@@ -139,7 +140,7 @@ export default function Nutrition() {
               </View>
 
               <View style={[styles.card, { marginTop: 16 }]}>
-                <Text style={styles.cardTitle}>Day by day</Text>
+                <Kicker size={20} style={styles.cardTitle}>Day by day</Kicker>
                 {[...days.keys()].reverse().map((i) => {
                   const d = days[i];
                   const net = netOf(d);
@@ -164,7 +165,7 @@ export default function Nutrition() {
 
             <Rise delay={180} style={styles.right}>
               <View style={styles.dark}>
-                <Text style={styles.darkKicker}>{day.date.toUpperCase()}</Text>
+                <Kicker on="dark" style={styles.darkKicker}>{day.date.toUpperCase()}</Kicker>
                 <Text style={styles.darkTitle}>{meal ? meal.name : "Nothing logged"}</Text>
                 <Text style={styles.darkSub}>{meal ? `${fmt(meal.kcal)} kcal · ${meal.time}` : "Log a meal below."}</Text>
                 <FoodParticles shape={meal?.shape ?? "plate"} height={300} />
@@ -189,7 +190,7 @@ export default function Nutrition() {
               </View>
 
               <View style={[styles.card, { marginTop: 16 }]}>
-                <Text style={styles.cardTitle}>Log intake</Text>
+                <Kicker size={20} style={styles.cardTitle}>Log intake</Kicker>
                 <Text style={styles.logSub}>Adds to today, Mon Jun 16.</Text>
                 <View style={styles.quick}>
                   {quick.map((q) => (

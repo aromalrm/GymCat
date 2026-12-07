@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { CountUp, Rise, delay } from "../components/motion";
+import { Kicker } from "../components/cat-logo";
 import { Shell } from "../components/shell";
 import { colors, font } from "../theme";
 
@@ -18,12 +19,12 @@ export default function Progress() {
     <Shell>
       <ScrollView>
         <View style={styles.top} dataSet={{ only: "desk" }}>
-          <Text style={styles.overview}>Training insights</Text>
+          <Kicker size={20} style={styles.overview}>Training insights</Kicker>
           <Text style={styles.date}>May 26 – Jun 16</Text>
         </View>
         <View style={styles.page} dataSet={{ pad: "page" }}>
           <Rise>
-            <Text style={styles.eyebrow}>TRAINING INSIGHTS</Text>
+            <Kicker style={styles.eyebrow}>TRAINING INSIGHTS</Kicker>
             <Text style={styles.h1} dataSet={{ h1: "" }}>
               Your progress
             </Text>
@@ -56,7 +57,7 @@ export default function Progress() {
             <Rise delay={260} style={styles.volume}>
               <View style={styles.volHead}>
                 <View>
-                  <Text style={styles.volK}>TOTAL VOLUME</Text>
+                  <Kicker on="dark" style={styles.volK}>TOTAL VOLUME</Kicker>
                   <View style={styles.volRow}>
                     <CountUp value={24850} duration={1200} delay={300} style={styles.volN} />
                     <Text style={styles.kg}> kg</Text>
@@ -77,7 +78,7 @@ export default function Progress() {
             </Rise>
             <Rise delay={340} style={styles.prs}>
               <View style={styles.prHead}>
-                <Text style={styles.prTitle}>Personal records</Text>
+                <Kicker size={20} style={styles.prTitle}>Personal records</Kicker>
                 <Text style={styles.viewAll}>VIEW ALL</Text>
               </View>
               <Record name="Barbell bench press" date="Jun 12" value="65 kg" />
@@ -87,7 +88,7 @@ export default function Progress() {
           </View>
 
           <Rise delay={420} style={styles.closingCard}>
-            <Text style={styles.closing}>The work is adding up.</Text>
+            <Kicker on="red" size={26} style={styles.closing}>The work is adding up.</Kicker>
             <Text style={styles.closingSub}>Keep showing up. Every rep is an investment in your stronger self.</Text>
           </Rise>
         </View>

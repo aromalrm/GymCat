@@ -2,6 +2,7 @@ import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { CountUp, Rise } from "../components/motion";
+import { CatLogo, Kicker } from "../components/cat-logo";
 import { Shell } from "../components/shell";
 import { colors, font } from "../theme";
 
@@ -35,7 +36,7 @@ export default function Workout() {
     <Shell>
       <ScrollView>
         <View style={styles.top} dataSet={{ only: "desk" }}>
-          <Text style={styles.overview}>Workout session</Text>
+          <Kicker size={20} style={styles.overview}>Workout session</Kicker>
           <View style={styles.topRight}>
             <Text style={styles.date}>Monday, June 16</Text>
             <View style={styles.pill}>
@@ -48,7 +49,7 @@ export default function Workout() {
             <View style={{ flexShrink: 1 }}>
               <View style={styles.liveRow}>
                 <View style={styles.liveDot} dataSet={{ anim: "pulse" }} />
-                <Text style={styles.progress}>WORKOUT IN PROGRESS</Text>
+                <Kicker style={styles.progress}>WORKOUT IN PROGRESS</Kicker>
               </View>
               <Text style={styles.h1} dataSet={{ h1: "" }}>
                 Upper body A
@@ -96,7 +97,7 @@ export default function Workout() {
           <Rise delay={320} style={styles.exercise}>
             <View style={styles.exHead}>
               <View style={styles.badge}>
-                <Text style={styles.badgeText}>▦</Text>
+                <CatLogo size={30} variant="light" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.exName}>Barbell bench press</Text>
@@ -142,13 +143,13 @@ export default function Workout() {
 
           <View style={styles.lower} dataSet={{ stack: "" }}>
             <Rise delay={380} style={styles.upNext}>
-              <Text style={styles.nextK}>UP NEXT</Text>
+              <Kicker on="dark" style={styles.nextK}>UP NEXT</Kicker>
               <Text style={styles.nextName}>Incline dumbbell press</Text>
               <Text style={styles.nextSub}>3 sets · 10–12 reps</Text>
               <Text style={styles.nextLink}>Next exercise  →</Text>
             </Rise>
             <Rise delay={440} style={styles.one}>
-              <Text style={styles.oneTitle}>One set at a time.</Text>
+              <Kicker on="red" size={22} style={styles.oneTitle}>One set at a time.</Kicker>
               <Text style={styles.oneBody}>Log your weight and reps, then mark each set complete. Rest. Repeat.</Text>
             </Rise>
           </View>
@@ -193,7 +194,6 @@ const styles = StyleSheet.create({
   exercise: { marginTop: 16, backgroundColor: "#fff", borderRadius: 24, padding: 18 },
   exHead: { flexDirection: "row", gap: 12, alignItems: "center" },
   badge: { width: 42, height: 42, borderRadius: 14, backgroundColor: colors.ink, alignItems: "center", justifyContent: "center" },
-  badgeText: { color: colors.lime, fontSize: 16 },
   exName: { fontFamily: font, fontSize: 18, fontWeight: "800", color: colors.ink },
   exSub: { fontFamily: font, color: colors.muted, marginTop: 2 },
   more: { fontFamily: font, color: colors.faint, fontSize: 18, letterSpacing: 1 },

@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { ExerciseViewer } from "../components/exercise-viewer";
 import { ParticleNumber } from "../components/particle-number";
 import { exerciseById } from "../data/exercises";
+import { CatLogo, Kicker } from "../components/cat-logo";
 import { Shell } from "../components/shell";
 import { usePrefs } from "../lib/prefs";
 import { CountUp, Rise, delay } from "../components/motion";
@@ -39,7 +40,7 @@ export default function Today() {
     <Shell>
       <ScrollView>
         <View style={styles.top} dataSet={{ only: "desk" }}>
-          <Text style={styles.overview}>Overview</Text>
+          <Kicker size={20} style={styles.overview}>Overview</Kicker>
           <View style={styles.topRight}>
             <Text style={styles.date}>Monday, June 16</Text>
             <View style={styles.streakPill}>
@@ -49,7 +50,7 @@ export default function Today() {
         </View>
         <View style={styles.page} dataSet={{ pad: "page" }}>
           <Rise>
-            <Text style={styles.eyebrow}>MONDAY, JUNE 16</Text>
+            <Kicker style={styles.eyebrow}>MONDAY, JUNE 16</Kicker>
             <Text style={styles.h1} dataSet={{ h1: "" }}>
               {first ? `Let’s go, ${first}.` : "Build your stronger self."}
             </Text>
@@ -59,7 +60,7 @@ export default function Today() {
           <View style={styles.heroRow} dataSet={{ stack: "" }}>
             <Rise delay={90} style={styles.dark}>
               <View style={styles.darkTop}>
-                <Text style={styles.limeLabel}>YOUR NEXT WORKOUT</Text>
+                <Kicker on="dark" style={styles.limeLabel}>YOUR NEXT WORKOUT</Kicker>
                 <View style={styles.todayTag}>
                   <Text style={styles.todayTagText}>TODAY</Text>
                 </View>
@@ -96,7 +97,7 @@ export default function Today() {
           </View>
 
           <Rise delay={260}>
-            <Text style={styles.section}>Your training at a glance</Text>
+            <Kicker size={22} style={styles.section}>Your training at a glance</Kicker>
           </Rise>
           <View style={styles.stats} dataSet={{ wrap: "" }}>
             <Rise delay={300} style={[styles.stat, styles.statBlack]}>
@@ -115,7 +116,7 @@ export default function Today() {
 
           <Rise delay={480} style={styles.goalCard}>
             <View style={styles.goalHead}>
-              <Text style={styles.goalTitle}>Weekly goal</Text>
+              <Kicker size={18} style={styles.goalTitle}>Weekly goal</Kicker>
               <Text style={styles.goalNum}>2 / 3 workouts</Text>
             </View>
             <View style={styles.goalTrack}>
@@ -125,8 +126,11 @@ export default function Today() {
           </Rise>
 
           <Rise delay={540} style={styles.footer}>
-            <Text style={styles.footerStrong}>Progress over perfection.</Text>
-            <Text style={styles.footerSoft}>Every workout is a step forward.</Text>
+            <CatLogo size={44} variant="light" />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.footerStrong}>Progress over perfection.</Text>
+              <Text style={styles.footerSoft}>Every workout is a step forward.</Text>
+            </View>
           </Rise>
         </View>
       </ScrollView>
@@ -287,13 +291,13 @@ const styles = StyleSheet.create({
   statKicker: { fontFamily: font, fontSize: 11, letterSpacing: 0.8, color: colors.faint, fontWeight: "800" },
   statValue: { marginTop: 10, fontFamily: font, fontSize: 32, fontWeight: "900", letterSpacing: -1, color: colors.ink },
   goalCard: { marginTop: 14, backgroundColor: colors.card, borderRadius: 22, padding: 18 },
-  goalHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  goalHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   goalTitle: { fontFamily: font, fontSize: 16, fontWeight: "800", color: colors.ink },
   goalNum: { fontFamily: font, fontSize: 14, fontWeight: "700", color: colors.red },
   goalTrack: { marginTop: 12, height: 10, borderRadius: 99, backgroundColor: "#EDEDED", overflow: "hidden" },
   goalBar: { width: "66%", height: 10, borderRadius: 99, backgroundColor: colors.lime },
   goalNote: { marginTop: 10, fontFamily: font, fontSize: 13, color: colors.muted },
-  footer: { marginTop: 14, backgroundColor: colors.ink, borderRadius: 20, paddingVertical: 18, paddingHorizontal: 20, flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 6 },
+  footer: { marginTop: 14, backgroundColor: colors.ink, borderRadius: 20, paddingVertical: 16, paddingHorizontal: 18, flexDirection: "row", alignItems: "center", gap: 14 },
   footerStrong: { fontFamily: font, fontSize: 15, fontWeight: "800", color: "#fff" },
-  footerSoft: { fontFamily: font, fontSize: 14, color: colors.lime, fontWeight: "600" },
+  footerSoft: { marginTop: 3, fontFamily: font, fontSize: 14, color: colors.lime, fontWeight: "600" },
 });

@@ -2,7 +2,7 @@ import { Redirect, router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { ChalkStill } from "../components/chalk-still";
-import { Field, Pill, Step, ob, s } from "../components/onboarding-kit";
+import { Field, Mark, Pill, Step, ob, s } from "../components/onboarding-kit";
 import { exercises, groups } from "../data/exercises";
 import { calorieTarget, hashPassword, newSalt, usePrefs, type Gender, type Goal } from "../lib/prefs";
 
@@ -285,8 +285,8 @@ function Building({ name, target, lifts }: { name: string; target: number; lifts
   return (
     <View style={[s.screen, styles.building]}>
       <View style={s.col}>
-        <View style={styles.pulse}>
-          <View style={styles.pulseDot} />
+        <View style={styles.pulse} dataSet={{ anim: "pulse" }}>
+          <Mark size={72} />
         </View>
         <Text style={[s.h1, { textAlign: "center", marginTop: 26 }]}>Building your plan{name ? `, ${name}` : ""}…</Text>
         <View style={styles.lines}>
@@ -349,8 +349,7 @@ const styles = StyleSheet.create({
   doneRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   count: { color: ob.muted, fontFamily: font, fontSize: 14, fontWeight: "600" },
   building: { alignItems: "center", justifyContent: "center", paddingHorizontal: 24 },
-  pulse: { alignSelf: "center", width: 86, height: 86, borderRadius: 43, backgroundColor: "rgba(255,59,59,0.16)", alignItems: "center", justifyContent: "center" },
-  pulseDot: { width: 40, height: 40, borderRadius: 20, backgroundColor: ob.red },
+  pulse: { alignSelf: "center", width: 72, height: 72, borderRadius: 36, alignItems: "center", justifyContent: "center" },
   lines: { marginTop: 26, gap: 10, alignItems: "center" },
   line: { color: "#5A5A5A", fontFamily: font, fontSize: 15, fontWeight: "600" },
   lineOn: { color: ob.text },

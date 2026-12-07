@@ -1,5 +1,5 @@
-import { Image } from "expo-image";
 import type { ReactNode } from "react";
+import { CatLogo } from "./cat-logo";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from "react-native";
 
 export const ob = {
@@ -15,11 +15,9 @@ export const ob = {
 };
 const font = "Inter, system-ui, sans-serif";
 
-const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${ob.red}"/><path d="M17 44c0-8 3-14 7-17l-3-12 9 7h4l9-7-3 12c4 3 7 9 7 17 0 3-3 5-6 5H23c-3 0-6-2-6-5z" fill="#0E0E0E"/><circle cx="26.5" cy="37" r="2.2" fill="${ob.red}"/><circle cx="37.5" cy="37" r="2.2" fill="${ob.red}"/></svg>`;
-export const markUri = `data:image/svg+xml;utf8,${encodeURIComponent(MARK)}`;
-
+/** The GymCat badge: the cat in shades on a red disc. */
 export function Mark({ size = 48 }: { size?: number }) {
-  return <Image source={{ uri: markUri }} style={{ width: size, height: size }} accessibilityLabel="GymCat" />;
+  return <CatLogo size={size} variant="badge" label="GymCat" />;
 }
 
 export function Pill({

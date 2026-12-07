@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-
 import { ChalkStill } from "../components/chalk-still";
 import { ExerciseViewer } from "../components/exercise-viewer";
 import { Rise } from "../components/motion";
+import { Kicker } from "../components/cat-logo";
 import { Shell } from "../components/shell";
 import { exerciseById, exercises, groups, muscleLabel, type Group } from "../data/exercises";
 import { usePrefs } from "../lib/prefs";
@@ -39,12 +40,12 @@ export default function Exercises() {
     <Shell>
       <ScrollView ref={scroller}>
         <View style={styles.top} dataSet={{ only: "desk" }}>
-          <Text style={styles.overview}>Exercise library</Text>
+          <Kicker size={20} style={styles.overview}>Exercise library</Kicker>
           <Text style={styles.count}>{exercises.length} exercises, drawn out on the board</Text>
         </View>
         <View style={styles.page} dataSet={{ pad: "page" }}>
           <Rise>
-            <Text style={styles.eyebrow}>LEARN THE MOVE</Text>
+            <Kicker style={styles.eyebrow}>LEARN THE MOVE</Kicker>
             <Text style={styles.h1} dataSet={{ h1: "" }}>
               Exercises
             </Text>
@@ -92,9 +93,9 @@ export default function Exercises() {
             </Rise>
 
             <Rise delay={160} style={styles.detail}>
-              <Text style={styles.detailGroup}>
+              <Kicker style={styles.detailGroup}>
                 {selected.group.toUpperCase()} · {selected.equipment.toUpperCase()}
-              </Text>
+              </Kicker>
               <Text style={styles.detailName}>{selected.name}</Text>
               <ExerciseViewer key={selected.id} exercise={selected} height={420} />
               <View style={styles.muscles}>

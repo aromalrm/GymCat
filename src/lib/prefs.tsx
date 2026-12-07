@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { Platform } from "react-native";
 import { avatarById, type CatAvatar } from "../data/avatars";
 import { themeById, type AppTheme } from "../theme";
+import { catUri } from "./cat-svg";
 
 const KEY = "gymcat.prefs.v1";
 
@@ -66,27 +67,23 @@ function applyTheme(t: AppTheme) {
   root.setProperty("--accent-tint", t.accentTint);
   root.setProperty("--hot", t.hot);
   root.setProperty("--hot-deep", t.hotDeep);
-  // Redraw the favicon in the theme's colours.
-  const c = document.createElement("canvas");
-  c.width = c.height = 64;
-  const g = c.getContext("2d");
-  if (!g) return;
-  g.fillStyle = t.tile;
-  g.beginPath();
-  g.roundRect(0, 0, 64, 64, 16);
-  g.fill();
-  g.fillStyle = t.mark;
-  g.font = "700 40px Inter, system-ui, sans-serif";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillText("G", 32, 35);
-  let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
-  if (!link) {
-    link = document.createElement("link");
-    link.rel = "icon";
-    document.head.appendChild(link);
-  }
-  link.href = c.toDataURL("image/png");
+  // Redraw the favicon: the cat badge in the theme's colour.
+  const img = new window.Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const g = c.getContext("2d");
+    if (!g) return;
+    g.drawImage(img, 0, 0, 64, 64);
+    let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.href = c.toDataURL("image/png");
+  };
+  img.src = catUri("badge", t.accent);
 }
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
