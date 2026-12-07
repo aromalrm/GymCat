@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import type { Exercise } from "../data/exercises";
 import { usePrefs } from "../lib/prefs";
-import type { ExerciseScene } from "../three/exercise-scene";
+import type { ChalkScene } from "../three/chalk";
 import { colors, font } from "../theme";
 
-/** Rotatable 3D demo of an exercise. Web only; native shows a note. */
+/** Rotatable chalkboard demo of an exercise. Web only; native shows a note. */
 export function ExerciseViewer({ exercise, height = 380 }: { exercise: Exercise; height?: number }) {
   const host = useRef<ComponentRef<typeof View>>(null);
-  const scene = useRef<ExerciseScene | null>(null);
+  const scene = useRef<ChalkScene | null>(null);
   const [playing, setPlaying] = useState(true);
   const { theme } = usePrefs();
 
@@ -17,9 +17,9 @@ export function ExerciseViewer({ exercise, height = 380 }: { exercise: Exercise;
     const el = host.current as unknown as HTMLElement | null;
     if (!el) return;
     let cancelled = false;
-    import("../three/exercise-scene").then(({ createExerciseScene }) => {
+    import("../three/chalk").then(({ createChalkScene }) => {
       if (cancelled) return;
-      scene.current = createExerciseScene(el, exercise, theme.hot);
+      scene.current = createChalkScene(el, exercise, theme.hot);
     });
     return () => {
       cancelled = true;
@@ -39,7 +39,7 @@ export function ExerciseViewer({ exercise, height = 380 }: { exercise: Exercise;
         <View ref={host} style={StyleSheet.absoluteFill} />
       ) : (
         <View style={styles.native}>
-          <Text style={styles.nativeText}>3D demo is available on the web app.</Text>
+          <Text style={styles.nativeText}>The chalkboard demo is available on the web app.</Text>
         </View>
       )}
       <View style={styles.hud} pointerEvents="box-none">
@@ -53,11 +53,11 @@ export function ExerciseViewer({ exercise, height = 380 }: { exercise: Exercise;
 }
 
 const styles = StyleSheet.create({
-  wrap: { backgroundColor: colors.dark, borderRadius: 18, overflow: "hidden", position: "relative" },
+  wrap: { backgroundColor: "#27302B", borderRadius: 18, overflow: "hidden", position: "relative" },
   native: { flex: 1, alignItems: "center", justifyContent: "center" },
   nativeText: { fontFamily: font, color: "#C9CDC4" },
   hud: { position: "absolute", left: 14, right: 14, bottom: 12, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  hint: { fontFamily: font, fontSize: 12, color: "#8C9088" },
+  hint: { fontFamily: "Caveat, cursive", fontSize: 17, color: "rgba(242,240,232,0.6)" },
   play: { backgroundColor: "rgba(255,255,255,0.1)", borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   playText: { fontFamily: font, fontSize: 12, fontWeight: "600", color: "#fff" },
 });

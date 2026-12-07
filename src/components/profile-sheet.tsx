@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { avatars, avatarSvg } from "../data/avatars";
@@ -10,7 +11,7 @@ type Tab = "avatar" | "theme";
 const wrap = (i: number, n: number) => (i + n) % n;
 
 export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { avatar, theme, setAvatar, setTheme } = usePrefs();
+  const { avatar, theme, account, setAvatar, setTheme, signOut } = usePrefs();
   const [tab, setTab] = useState<Tab>("avatar");
   const [ai, setAi] = useState(0);
   const [ti, setTi] = useState(0);
@@ -116,6 +117,23 @@ export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => 
               <Text style={styles.note}>Changes the accent colours and the browser tab icon.</Text>
             </>
           )}
+          <View style={styles.account}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.accName} numberOfLines={1}>{account?.name ?? "Guest"}</Text>
+              {account ? <Text style={styles.accMail} numberOfLines={1}>{account.email} · {account.calorieTarget.toLocaleString("en-US")} kcal a day</Text> : null}
+            </View>
+            <Pressable
+              onPress={() => {
+                onClose();
+                signOut();
+                router.replace("/welcome");
+              }}
+              style={styles.logout}
+              accessibilityRole="button"
+            >
+              <Text style={styles.logoutText}>Log out</Text>
+            </Pressable>
+          </View>
         </View>
       </View>
     </Modal>
@@ -191,5 +209,10 @@ const styles = StyleSheet.create({
   saveText: { fontFamily: font, fontSize: 15, fontWeight: "600", color: "#fff" },
   surprise: { marginTop: 10, alignItems: "center", paddingVertical: 8 },
   surpriseText: { fontFamily: font, fontSize: 13, color: colors.muted, fontWeight: "500" },
+  account: { marginTop: 18, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.line, flexDirection: "row", alignItems: "center", gap: 12 },
+  accName: { fontFamily: font, fontSize: 14, fontWeight: "700", color: colors.ink },
+  accMail: { marginTop: 2, fontFamily: font, fontSize: 12, color: colors.muted },
+  logout: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: colors.line },
+  logoutText: { fontFamily: font, fontSize: 13, fontWeight: "600", color: colors.ink },
   note: { marginTop: 10, textAlign: "center", fontFamily: font, fontSize: 12, color: colors.faint },
 });

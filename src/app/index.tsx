@@ -5,6 +5,7 @@ import { ExerciseViewer } from "../components/exercise-viewer";
 import { ParticleNumber } from "../components/particle-number";
 import { exerciseById } from "../data/exercises";
 import { Shell } from "../components/shell";
+import { usePrefs } from "../lib/prefs";
 import { colors, font } from "../theme";
 
 type Planned = { id: number; day: number; name: string; count: number };
@@ -31,6 +32,8 @@ const days = [
 ];
 
 export default function Today() {
+  const { account } = usePrefs();
+  const first = account?.name.trim().split(/\s+/)[0];
   return (
     <Shell>
       <ScrollView contentContainerStyle={styles.page}>
@@ -45,7 +48,7 @@ export default function Today() {
         </View>
 
         <Text style={styles.eyebrow}>MONDAY, JUNE 16</Text>
-        <Text style={styles.h1}>Build your stronger self.</Text>
+        <Text style={styles.h1}>{first ? `Let’s go, ${first}.` : "Build your stronger self."}</Text>
         <Text style={styles.lede}>Your plan is ready. Make today count.</Text>
 
         <View style={styles.heroRow}>

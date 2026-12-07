@@ -1,15 +1,18 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ChalkStill } from "../components/chalk-still";
 import { ExerciseViewer } from "../components/exercise-viewer";
 import { Shell } from "../components/shell";
 import { exerciseById, exercises, groups, muscleLabel, type Group } from "../data/exercises";
+import { usePrefs } from "../lib/prefs";
 import { colors, font } from "../theme";
 
 export default function Exercises() {
   const params = useLocalSearchParams<{ id?: string }>();
   const [query, setQuery] = useState("");
-  const [group, setGroup] = useState<Group | "All">("All");
+  const [group, setGroup] = useState<Group | "All" | "Favourites">("All");
+  const favs = usePrefs().account?.favorites ?? [];
   const [howTo, setHowTo] = useState(true);
   // The static HTML is built without the query string, so apply ?id= only after hydration.
   const [hydrated, setHydrated] = useState(false);
@@ -19,10 +22,10 @@ export default function Exercises() {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return exercises
-      .filter((e) => group === "All" || e.group === group)
+      .filter((e) => group === "All" || (group === "Favourites" ? favs.includes(e.id) : e.group === group))
       .filter((e) => !q || `${e.name} ${e.group} ${e.equipment} ${e.primary.join(" ")}`.toLowerCase().includes(q))
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [query, group]);
+  }, [query, group, favs]);
 
   const select = (id: string) => router.setParams({ id });
 
@@ -31,12 +34,12 @@ export default function Exercises() {
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.top}>
           <Text style={styles.overview}>Exercise library</Text>
-          <Text style={styles.count}>{exercises.length} exercises with 3D demos</Text>
+          <Text style={styles.count}>{exercises.length} exercises, drawn out on the board</Text>
         </View>
 
         <Text style={styles.eyebrow}>LEARN THE MOVE</Text>
         <Text style={styles.h1}>Exercises</Text>
-        <Text style={styles.lede}>Pick a lift to see it in 3D, with the muscles it works.</Text>
+        <Text style={styles.lede}>Pick a lift and watch it drawn out on the board, muscles marked in red chalk.</Text>
 
         <View style={styles.cols}>
           <View style={styles.listCol}>
@@ -52,9 +55,9 @@ export default function Exercises() {
               />
             </View>
             <View style={styles.chips}>
-              {(["All", ...groups] as const).map((g) => (
+              {(favs.length ? (["All", "Favourites", ...groups] as const) : (["All", ...groups] as const)).map((g) => (
                 <Pressable key={g} onPress={() => setGroup(g)} style={[styles.chip, group === g && styles.chipOn]} accessibilityRole="button" accessibilityState={{ selected: group === g }}>
-                  <Text style={[styles.chipText, group === g && styles.chipTextOn]}>{g}</Text>
+                  <Text style={[styles.chipText, group === g && styles.chipTextOn]}>{g === "Favourites" ? `♥ ${g}` : g}</Text>
                 </Pressable>
               ))}
             </View>
@@ -64,9 +67,7 @@ export default function Exercises() {
                 const on = e.id === selected.id;
                 return (
                   <Pressable key={e.id} onPress={() => select(e.id)} style={[styles.row, on && styles.rowOn]} accessibilityRole="button">
-                    <View style={[styles.thumb, on && styles.thumbOn]}>
-                      <Text style={[styles.thumbText, on && styles.thumbTextOn]}>{e.group.slice(0, 2).toUpperCase()}</Text>
-                    </View>
+                    <ChalkStill exercise={e} style={on ? { ...styles.thumb, ...styles.thumbOn } : styles.thumb} zoom={1} />
                     <View style={{ flex: 1 }}>
                       <Text style={styles.rowName}>{e.name}</Text>
                       <Text style={styles.rowSub}>
@@ -100,7 +101,7 @@ export default function Exercises() {
                 </View>
               ))}
             </View>
-            <Text style={styles.legend}>Solid: main muscle · Light: supporting muscle</Text>
+            <Text style={styles.legend}>Dense hatching: main muscle · Light hatching: supporting muscle</Text>
 
             <Pressable style={styles.howHead} onPress={() => setHowTo((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: howTo }}>
               <Text style={styles.howTitle}>HOW TO</Text>
@@ -144,10 +145,8 @@ const styles = StyleSheet.create({
   empty: { padding: 16, fontFamily: font, color: colors.muted },
   row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, paddingHorizontal: 10, borderRadius: 12 },
   rowOn: { backgroundColor: colors.navActive },
-  thumb: { width: 38, height: 38, borderRadius: 19, backgroundColor: "#F1F0EA", alignItems: "center", justifyContent: "center" },
-  thumbOn: { backgroundColor: colors.dark },
-  thumbText: { fontFamily: font, fontSize: 11, fontWeight: "700", color: colors.muted },
-  thumbTextOn: { color: colors.lime },
+  thumb: { width: 52, height: 52, borderRadius: 12 },
+  thumbOn: { borderWidth: 2, borderColor: colors.ink },
   rowName: { fontFamily: font, fontSize: 15, fontWeight: "600", color: colors.ink },
   rowSub: { marginTop: 2, fontFamily: font, fontSize: 12, color: colors.muted },
   chev: { fontFamily: font, fontSize: 20, color: colors.faint },

@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { Link, usePathname } from "expo-router";
+import { Link, Redirect, usePathname } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { avatarSvg } from "../data/avatars";
@@ -17,8 +17,11 @@ const items = [
 
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const { avatar, theme } = usePrefs();
+  const { avatar, theme, account, loaded, signedIn } = usePrefs();
   const [profile, setProfile] = useState(false);
+  // Signed-out visitors go through the onboarding first.
+  if (loaded && !signedIn) return <Redirect href="/welcome" />;
+  if (!loaded) return <View style={styles.root} />;
   return (
     <View style={styles.root}>
       <View style={styles.sidebar}>
@@ -28,8 +31,8 @@ export function Shell({ children }: { children: ReactNode }) {
           <Pressable style={styles.me} onPress={() => setProfile(true)} accessibilityRole="button" accessibilityLabel="Open profile">
             <Image source={{ uri: avatarSvg(avatar, theme.accent, theme.hot) }} style={styles.meAvatar} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.meName}>{avatar.name}</Text>
-              <Text style={styles.meSub} numberOfLines={1}>{theme.name} theme</Text>
+              <Text style={styles.meName} numberOfLines={1}>{account?.name || avatar.name}</Text>
+              <Text style={styles.meSub} numberOfLines={1}>{avatar.name} · {theme.name}</Text>
             </View>
             <Text style={styles.meChev}>›</Text>
           </Pressable>

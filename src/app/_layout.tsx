@@ -12,14 +12,14 @@ export default function RootLayout() {
     const link = document.createElement("link");
     link.id = id;
     link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+    link.href = "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800;900&display=swap";
     document.head.appendChild(link);
     document.title = "GymCat";
   }, []);
 
   return (
     <PrefsProvider>
-      {/* Slot renders only the current page, so 3D canvases on pages you leave are torn down. */}
+      {/* Slot renders only the current page, so canvases on pages you leave are torn down. */}
       <Slot />
     </PrefsProvider>
   );

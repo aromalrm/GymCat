@@ -54,7 +54,7 @@ export default function Workout() {
                 <Text style={styles.exName}>Barbell bench press</Text>
                 <Text style={styles.exSub}>Chest · 3 sets × 8–10 reps</Text>
                 <Link href={{ pathname: "/exercises", params: { id: "bench-press-barbell" } }} style={styles.demoLink}>
-                  Watch the 3D demo →
+                  See it on the chalkboard →
                 </Link>
               </View>
               <Text style={styles.more}>•••</Text>
